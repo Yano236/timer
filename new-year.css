@@ -31,3 +31,8 @@ footer{text-align:right;margin-top:20px}
 @media(max-width:500px){.year main{padding-top:7vh}.actions button{padding:12px 16px;font-size:15px}.occasion:before,.occasion:after{width:38px}.pair{margin:2vh 0 4vh}}
 @media(max-height:700px){.year main{padding-top:14px}.pair{margin:0 0 10px}h1{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.pair span{animation:none}}
+#hint:empty{display:none}
+dialog blockquote{margin:16px 0 21px;border-left:2px solid #d79559;padding-left:10px;font:600 16px/1.8 "Songti SC",serif;color:#78402d}
+dialog cite{display:block;font:12px/1.65 system-ui;color:#895532;margin:4px 0 0 6px}
+dialog footer{font:600 clamp(15px,4.1vw,18px) "Songti SC",serif;letter-spacing:.06em}
+dialog p {text-wrap:pretty}
