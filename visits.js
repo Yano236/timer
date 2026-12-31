@@ -25,7 +25,7 @@
     };
     window.addEventListener('storage',label);
     if(isAdmin || !endpoint || !['jiangmanman.love','www.jiangmanman.love'].includes(location.hostname)) return;
-    let lastEvent=0;
+    let lastEvent=0, pageLoaded=false;
     async function activity(){
       const now=Date.now();
       if(document.hidden || localStorage.getItem(exclude) || now-lastEvent<10000) return;
@@ -33,13 +33,20 @@
       const prev=Number(localStorage.getItem(last));
       const day=new Date(now+28800000).toISOString().slice(0,10);
       const first = localStorage.getItem(dayKey)!==day;
-      if(!first && prev && now-prev>=0 && now-prev<interval){ localStorage.setItem(last,String(now));return; }
-      if(now-Number(localStorage.getItem(pending))<12000) return;
-      localStorage.setItem(pending,String(now));
+      const view = !pageLoaded;
+      pageLoaded = true;
+      const active = !first && prev && now>=prev && now-prev<interval;
+      const session = !active && now-Number(localStorage.getItem(pending))>=12000;
+      if(active) localStorage.setItem(last,String(now));
+      if(!session && !view) return;
+      if(session) localStorage.setItem(pending,String(now));
+      const params = new URLSearchParams({view:view?'1':'0',session:session?'1':'0',first:first && session?'1':'0'});
       try {
-        const res=await fetch(endpoint+'/visit'+(first?'?first=1':''),{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:AbortSignal.timeout(9000)});
-        if(res.ok){localStorage.setItem(last,String(now));localStorage.setItem(dayKey,day)}
-      } catch {} finally {localStorage.removeItem(pending)}
+        const res=await fetch(endpoint+'/visit?'+params,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
+        if(res.ok && session){localStorage.setItem(last,String(now));localStorage.setItem(dayKey,day)}
+      } catch {} finally {
+        if(session && localStorage.getItem(pending)===String(now))localStorage.removeItem(pending);
+      }
     }
     for(const event of ['pageshow','focus','pointerdown','keydown','scroll','visibilitychange']) window.addEventListener(event,activity,{passive:true});
     activity();

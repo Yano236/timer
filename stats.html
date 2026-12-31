@@ -17,6 +17,7 @@ form button{background:var(--gold);color:#282e51;cursor:pointer}
 table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}
 td,th{padding:12px 0;border-bottom:var(--edge)}
 th,#msg{color:var(--gold)}
+@media(max-width:440px){table{font-size:12px}main{padding:12px}}
 </style>
 </head>
 <body class="night">
@@ -24,10 +25,10 @@ th,#msg{color:var(--gold)}
 <script src="festival-links.js"></script><script src="theme.js"></script><script src="sky.js"></script>
 <main>
 <h1>访问记录</h1>
-<p>每天按北京时间统计，同一浏览器只算一位访客。跨日或间隔 30 分钟后再来算新一次访问。此页不计数。</p>
+<p>每次打开或刷新页面，浏览量加 1。每天按北京时间统计，同一浏览器只算一位访客，跨日或闲置 30 分钟后再来计为新访问。统计页不计数。</p>
 <form hidden><input type="password" aria-label="查看密码" placeholder="查看密码" autocomplete="current-password" required><button>查看</button></form>
 <p id="msg" role="status"></p>
-<table hidden><thead><tr><th>日期</th><th>访客</th><th>次数</th><th>最近进入</th></tr></thead><tbody></tbody></table>
+<table hidden><thead><tr><th>日期</th><th>浏览量</th><th>访客</th><th>访问次数</th><th>最近</th></tr></thead><tbody></tbody></table>
 <a style="color:#ffdf9a;font-size:13px" href="https://mantianxing-visits.yano236-mtx.workers.dev/admin">独立 HTTPS 查询入口</a></main>
 <script>
 const form=document.querySelector('form'), table=document.querySelector('table'), msg=document.querySelector('#msg');
@@ -48,13 +49,13 @@ form.onsubmit=async event=>{
     const rows=await r.json(), body=table.tBodies[0];
     body.replaceChildren();
     const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
-    if(rows[0]?.day!==today)rows.unshift({day:today,visitors:0,visits:0,latest:'—'});
+    if(rows[0]?.day!==today)rows.unshift({day:today,views:0,visitors:0,visits:0,latest:'—'});
     for(const entry of rows){
       const row=body.insertRow();
-      for(const value of [entry.day,entry.visitors??"—",entry.visits,entry.latest])row.insertCell().textContent=value;
+      for(const value of [entry.day,entry.views??"—",entry.visitors??"—",entry.visits,entry.latest])row.insertCell().textContent=value;
     }
     table.hidden=false;
-    msg.textContent='今日访客 '+(rows[0].visitors??'—')+' 位，共访问 '+rows[0].visits+' 次';
+    msg.textContent='今日浏览量 '+(rows[0].views??'—')+' · 访客 '+(rows[0].visitors??'—')+' 位，共访问 '+rows[0].visits+' 次';
   }catch{msg.textContent='暂时无法读取，请稍后再试'}
 };
 </script>
