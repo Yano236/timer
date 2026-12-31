@@ -2,7 +2,7 @@
   const header = document.createElement('header');
   header.className = 'star-nav';
   header.innerHTML = `
-    <a class="brand" href="index.html" aria-label="曼天星首页"><img src="${document.body.classList.contains('view-game') ? 'img/star.svg' : 'img/xiaomantou.png'}" width="50" height="50" alt="">曼天星</a>
+    <a class="brand" href="index.html" aria-label="曼天星首页"><img src="img/xiaomantou.png" width="50" height="50" alt="">曼天星</a>
     <nav aria-label="主导航">
       <a href="index.html">主页</a>
       <a href="game.html">小游戏</a>
@@ -19,3 +19,6 @@
     }
   }
 })();
+const visitsScript = document.createElement('script');
+visitsScript.src = 'visits.js';
+document.head.append(visitsScript);

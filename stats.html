@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>访问记录 · 曼天星</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+main{width:min(90%,540px);margin:6vh auto 70px;padding:18px;border:var(--edge);border-radius:24px;background:var(--glass)}
+h1{font:600 28px "Songti SC",serif;letter-spacing:2px}
+p{font-size:14px;line-height:1.7;color:var(--muted)}
+form:not([hidden]){display:flex;gap:10px}
+input,form button{font:16px system-ui;padding:12px;border-radius:24px;border:var(--edge)}
+input{min-width:0;flex:1;background:#151938;color:white}
+form button{background:var(--gold);color:#282e51;cursor:pointer}
+table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}
+td,th{padding:12px 0;border-bottom:var(--edge)}
+th,#msg{color:var(--gold)}
+</style>
+</head>
+<body class="night">
+<canvas id="night-sky"></canvas>
+<script src="festival-links.js"></script><script src="theme.js"></script><script src="sky.js"></script>
+<main>
+<h1>访问记录</h1>
+<p>每天按北京时间统计，同一浏览器只算一位访客。跨日或间隔 30 分钟后再来算新一次访问。此页不计数。</p>
+<form hidden><input type="password" aria-label="查看密码" placeholder="查看密码" autocomplete="current-password" required><button>查看</button></form>
+<p id="msg" role="status"></p>
+<table hidden><thead><tr><th>日期</th><th>访客</th><th>次数</th><th>最近进入</th></tr></thead><tbody></tbody></table>
+<a style="color:#ffdf9a;font-size:13px" href="https://mantianxing-visits.yano236-mtx.workers.dev/admin">独立 HTTPS 查询入口</a></main>
+<script>
+const form=document.querySelector('form'), table=document.querySelector('table'), msg=document.querySelector('#msg');
+if(location.protocol==='https:')form.hidden=false;
+else msg.textContent='请使用下方 HTTPS 安全入口查询。';
+form.onsubmit=async event=>{
+  event.preventDefault();
+  table.hidden=true;
+  const input=form.querySelector('input'), password=input.value.trim();
+  input.value='';
+  if(!window.visitEndpoint){msg.textContent='统计服务尚未连接';return}
+  if(location.protocol!=='https:'){msg.textContent='请通过 HTTPS 打开本页';return}
+  msg.textContent='查询中…';
+  try{
+    const r=await fetch(window.visitEndpoint+'/stats',{headers:{Authorization:'Bearer '+password},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+    if(r.status===401){msg.textContent='密码不正确';return}
+    if(!r.ok)throw Error();
+    const rows=await r.json(), body=table.tBodies[0];
+    body.replaceChildren();
+    const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
+    if(rows[0]?.day!==today)rows.unshift({day:today,visitors:0,visits:0,latest:'—'});
+    for(const entry of rows){
+      const row=body.insertRow();
+      for(const value of [entry.day,entry.visitors??"—",entry.visits,entry.latest])row.insertCell().textContent=value;
+    }
+    table.hidden=false;
+    msg.textContent='今日访客 '+(rows[0].visitors??'—')+' 位，共访问 '+rows[0].visits+' 次';
+  }catch{msg.textContent='暂时无法读取，请稍后再试'}
+};
+</script>
+</body></html>

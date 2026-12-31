@@ -128,3 +128,5 @@ body.view-birthday {overflow-x:clip}
   .star-nav nav a {font-size:13px}
   .star-nav {padding-inline:6px}
 }
+
+.night .privacy{position:fixed;z-index:8;right:10px;bottom:6px;color:#e3dff3;background:#101733a8;border:0;border-radius:14px;font:11px system-ui;padding:5px 9px;cursor:pointer}
