@@ -32,7 +32,7 @@ output{font-size:16px;line-height:1.8;letter-spacing:1px;text-shadow:0 1px 5px #
 </head>
 <body class="night view-index">
   <canvas id="night-sky" aria-hidden="true"></canvas>
-  <script src="festival-links.js?v=2027"></script>
+  <script src="festival-links.js?v=2027b"></script>
   <script src="theme.js"></script>
   <script src="sky.js"></script>
 
@@ -52,7 +52,7 @@ const gift = document.querySelector('#gift');
 function updateGift(){
   const page = getFestivalPage();
   gift.hidden = page.href !== 'new-year.html';
-  gift.textContent = page.label === '跨年惊喜' ? '✦  小曼头，一起跨年吧  →' : '✦  小曼头，收新年信啦  →';
+  gift.textContent = '✦  跨年倒计时  →';
   applyFestivalLinks();
 }
 updateGift();
