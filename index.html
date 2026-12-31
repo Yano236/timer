@@ -24,13 +24,15 @@ button img{transform:rotate(-12deg);filter:drop-shadow(0 0 9px #ffd88977)}
 output{font-size:16px;line-height:1.8;letter-spacing:1px;text-shadow:0 1px 5px #211530;padding:0 12px}
 @media(max-width:740px){main{padding-top:5vh}p{font-size:14px}button{margin-top:32px}}
 @media(max-width:384px){#fliptimer{zoom:.83}}
+#gift{margin-top:22px;padding:11px 23px;color:#362550;background:linear-gradient(115deg,#fff0be,#ffc795);border-radius:30px;text-decoration:none;font-size:15px;box-shadow:0 4px 26px #ffdd8e40}
+#gift:hover{box-shadow:0 4px 30px #ffdd8e88}
 </style>
   <link rel="icon" href="img/star.svg">
   <link rel="stylesheet" href="theme.css">
 </head>
 <body class="night view-index">
   <canvas id="night-sky" aria-hidden="true"></canvas>
-  <script src="festival-links.js"></script>
+  <script src="festival-links.js?v=2027"></script>
   <script src="theme.js"></script>
   <script src="sky.js"></script>
 
@@ -41,10 +43,20 @@ output{font-size:16px;line-height:1.8;letter-spacing:1px;text-shadow:0 1px 5px #
 <div id="fliptimer" class="fliptimer"></div>
 <button id="pick"><img src="img/star.svg" width="34" alt="">摘一颗星星</button>
 <output aria-live="polite">天上是满天星，眼前是曼天星。</output>
+<a id="gift" href="new-year.html" hidden></a>
 </main>
 
 <script src="fliptimer/fliptimer.js"></script>
 <script>
+const gift = document.querySelector('#gift');
+function updateGift(){
+  const page = getFestivalPage();
+  gift.hidden = page.href !== 'new-year.html';
+  gift.textContent = page.label === '跨年惊喜' ? '✦  小曼头，一起跨年吧  →' : '✦  小曼头，收新年信啦  →';
+  applyFestivalLinks();
+}
+updateGift();
+setInterval(updateGift, 30000);
 const start = new Date('2026-12-28T00:00:00+08:00');
 new FlipTimer(Math.min(+start, Date.now())/1000,{headings:['天','小时','分钟','秒']}).start();
 const notes = [

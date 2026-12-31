@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和小曼头一起跨年 · 曼天星</title>
+<link rel="icon" href="img/star.svg">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="new-year.css">
+<link rel="preload" as="image" href="img/sun-emotions.png">
+</head>
+<body class="night year">
+<canvas id="night-sky" aria-hidden="true"></canvas>
+<script src="festival-links.js?v=2027"></script>
+<script src="theme.js"></script>
+<script src="sky.js"></script>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<main>
+  <div class="occasion">2026　✦　2027</div>
+  <h1>小曼头，一起跨年吧</h1>
+  <p id="line">离我们认识后的第一个新年，还有</p>
+  <div id="clock" role="timer" aria-label="北京时间跨年倒计时"></div>
+  <div class="pair" aria-label="金博的小太阳和戴草帽的小曼头">
+    <div class="sun"></div><span>♥</span><img src="img/xiaomantou.png" alt="小曼头">
+  </div>
+  <div class="actions">
+    <button id="light">✧　放一朵烟花</button>
+    <button id="read" hidden>拆开新年信</button>
+  </div>
+  <p id="hint" aria-live="polite">北京时间零点，有一封信等你拆。</p>
+</main>
+<dialog aria-labelledby="address">
+  <form method="dialog"><button aria-label="收起信件">×</button></form>
+  <div class="stamp">2027.01.01　✦　00:00</div>
+  <h2 id="address">小曼头，新年快乐呀！</h2>
+  <p>12 月 28 日才认识你，今天就能说「我们去年就认识了」。这下听起来，是不是熟了好多？</p>
+  <p>我给你起了好几个名字。小曼酱适合说晚安，小曼头适合约早饭，曼天星嘛，今晚一抬头就能看见。</p>
+  <p>还有一个一直没叫出口的，叫「头等蒋」。毕竟，在这一年的最后几天遇见你，我觉得自己运气挺好的。</p>
+  <p>新的一年，想约你吃一顿热乎乎的早饭。要是你愿意，吃完咱们再慢慢走一段。</p>
+  <footer>想和你一起看烟花的　金博</footer>
+</dialog>
+<script src="new-year.js"></script>
+</body>
+</html>

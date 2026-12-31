@@ -4,6 +4,11 @@
     const month = current.getMonth() + 1;
     const day = current.getDate();
 
+    const beijing = new Date(current.getTime() + 8 * 3600000).toISOString().slice(0, 10);
+    if (beijing === "2026-12-31" || beijing === "2027-01-01") {
+      return { href: "new-year.html", label: beijing === "2026-12-31" ? "跨年惊喜" : "新年惊喜" };
+    }
+
     if (month === 5 && day === 20) {
       return {
         href: "love-520.html",

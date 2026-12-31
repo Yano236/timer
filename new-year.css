@@ -1,0 +1,33 @@
+.year #night-sky{background:linear-gradient(#0c1029,#202550 45%,#795288 72%,#ffac88 90%,#414270)}
+.year .star-nav [href="new-year.html"]{color:var(--gold);box-shadow:inset 0 -1px var(--gold)}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.year main{text-align:center;display:flex;align-items:center;flex-direction:column;padding:clamp(18px,5vh,72px) 10px 90px;text-shadow:0 2px 12px #10132d}
+.occasion,.stamp{font:16px Georgia,serif;letter-spacing:4px;color:var(--gold)}
+.occasion{display:flex;align-items:center;gap:16px}
+.occasion:before,.occasion:after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,#ffdd9f)}
+.occasion:after{transform:rotate(180deg)}
+h1,h2{font-family:"Songti SC",serif;font-weight:600;letter-spacing:.07em}
+h1{font-size:clamp(26px,6.8vw,58px);margin:clamp(16px,3vh,30px) 0 12px}
+#line,#hint{font-size:clamp(14px,1.5vw,17px);letter-spacing:.09em;margin:0;line-height:1.75}
+#clock{font:400 clamp(55px,13vw,102px)/1.2 "Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:.045em;margin:1.6vh 0;color:#ffe5ae;text-shadow:0 0 35px #ffcb7566,0 2px 20px #342244}
+.pair{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 14px #15123466);margin:0 0 2vh}
+.pair img,.sun{width:clamp(105px,min(33vw,21vh),210px);aspect-ratio:1}
+.sun{background:url(img/sun-emotions.png) 100% 100% /300% 300% no-repeat;transform:rotate(8deg) scale(.88)}
+.pair img{transform:rotate(-7deg)}
+.pair span{font-size:26px;color:#ff9f9e;align-self:flex-start;margin-top:8%;animation:love 1.8s ease-in-out infinite}
+@keyframes love{50%{transform:translateY(-7px) scale(1.16)}}
+.actions{display:flex;gap:12px;align-items:center}
+button{font:500 16px system-ui;cursor:pointer;color:#332341;background:linear-gradient(110deg,#fff2c6,#ffc17d);border:none;border-radius:40px;padding:13px 24px;box-shadow:0 3px 22px #ffbd6750}
+button:hover{filter:brightness(1.08)}
+.done #light{background:#26264dbb;color:#ffedce;border:1px solid #ffdea888;box-shadow:none}
+#hint{margin-top:18px;font-size:14px;text-shadow:0 1px 5px #101733,0 1px 12px #151633}
+dialog{max-width:min(450px,92vw);max-height:86svh;padding:clamp(22px,5vw,38px);background:linear-gradient(145deg,#fff8e7,#ffeed7);color:#3a263c;border:1px solid #ffddac;border-radius:18px;box-shadow:0 20px 100px #08092299;line-height:1.85}
+dialog::backdrop{background:#100e2a88}
+dialog button{position:absolute;top:8px;right:10px;padding:4px 12px;font-size:26px;background:none;box-shadow:none}
+dialog h2{font-size:clamp(19px,4vw,24px);margin:20px 0 12px}
+dialog p{font-size:15px;margin:12px 0}
+.stamp,footer{font-size:13px;color:#905929}
+footer{text-align:right;margin-top:20px}
+@media(max-width:500px){.year main{padding-top:7vh}.actions button{padding:12px 16px;font-size:15px}.occasion:before,.occasion:after{width:38px}.pair{margin:2vh 0 4vh}}
+@media(max-height:700px){.year main{padding-top:14px}.pair{margin:0 0 10px}h1{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.pair span{animation:none}}
