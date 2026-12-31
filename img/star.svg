@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><radialGradient id="gold" cx=".4" cy=".3" r=".7"><stop stop-color="#fffbd0"/><stop offset=".74" stop-color="#ffda77"/><stop offset="1" stop-color="#ffa968"/></radialGradient></defs>
+<path fill="url(#gold)" stroke="#ffe5a0" stroke-width="4" d="M84 28Q100 -1 116 28L138 63 178 71Q207 78 185 101L156 131 160 170Q162 196 135 184L100 167 65 184Q38 196 40 170L44 131 15 101Q-7 78 22 71L62 63Z"/>
+<g fill="#654050"><ellipse cx="74" cy="103" rx="5" ry="8"/><ellipse cx="126" cy="103" rx="5" ry="8"/></g>
+<path fill="none" stroke="#654050" stroke-width="4" stroke-linecap="round" d="M91 113Q100 125 109 113"/>
+<g fill="#ff9683"><ellipse cx="60" cy="117" rx="10" ry="5"/><ellipse cx="140" cy="117" rx="10" ry="5"/></g>
+</svg>

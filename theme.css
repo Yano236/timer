@@ -1,0 +1,130 @@
+/* Shared night sky, navigation and controls */
+body.night {
+  --nav-height: 84px;
+  --primary: #ffda92;
+  --secondary: #b3b6ff;
+  --dark: #fff7ec;
+  --muted: #d8daf6;
+  --gold: #ffe1a4;
+  --glass: linear-gradient(145deg,#293365ed,#1a1e45e8);
+  --edge: 1px solid #eee8ff38;
+  --shadow: 0 18px 50px #090c2c4d;
+  margin: 0;
+  min-height: 100svh;
+  padding: var(--nav-height) 0 0;
+  color: var(--dark);
+  background: #101733;
+  font: 16px system-ui,sans-serif;
+  isolation: isolate;
+}
+.night *, .night *::before, .night *::after {box-sizing:border-box}
+.night::before,.night::after {display:none}
+#night-sky {
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:-1;
+  background:linear-gradient(#101733,#283365 48%,#7b659d 76%,#ffaf96 91%,#414270);
+}
+.star-nav, .star-nav nav, .star-nav .brand {display:flex;align-items:center}
+.star-nav {
+  position:fixed; inset:0 0 auto; height:var(--nav-height); z-index:1000;
+  justify-content:space-between; gap:12px; padding:0 6vw;
+  background:linear-gradient(#101733f2,#101733aa 78%,transparent);
+}
+.star-nav nav {gap:clamp(14px,3vw,46px)}
+.star-nav a {color:#fff7ec;text-decoration:none;font:15px system-ui,sans-serif;white-space:nowrap;padding:7px 0}
+.star-nav .brand {letter-spacing:4px;font-size:20px;font-weight:700;gap:10px;padding:0}
+.star-nav a:hover, .star-nav [aria-current] {color:var(--gold)}
+.star-nav nav [aria-current] {box-shadow:inset 0 -1px var(--gold)}
+.night :focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.night :is(.section-title,.birthday-title,.note h1,.scene-copy h1,#question,.modal-title) {
+  color:var(--dark); font-family:"Songti SC",serif; letter-spacing:.06em; font-weight:600;
+  text-shadow:0 2px 22px #ffd59344;
+}
+.night :is(.note,.card,.letter-panel,.delivered.show) {
+  background:var(--glass);border:var(--edge);box-shadow:var(--shadow);color:var(--dark);border-radius:24px;
+}
+.night :is(#pick,#yes,#no,.return-home,.send-button,.pill-button),
+.night .envelope-button::before,.night .draw-button>span:last-child {
+  color:#fff6df; background:#262852cc; border:1px solid #ffe8c888;
+  border-radius:40px; box-shadow:0 5px 16px #11163833;
+  font:500 15px system-ui,sans-serif; cursor:pointer;
+}
+.night :is(#yes,.send-button,.pill-button.primary) {background:var(--gold);color:#252c53}
+.night :is(#no,.pill-button.ghost) {border-color:#d2d4ff88;color:#e5e8ff}
+.night :is(#pick,#yes,#no,.return-home,.send-button,.pill-button,.envelope-button,.spin-button,.draw-button):enabled:hover {filter:brightness(1.13)}
+.night :is(.note .hint,.note .counter,.status small,.section-hint,.scene-copy p,.target-text,.footer-note) {color:var(--muted)}
+/* Game and WebGL */
+.view-game #yes,.view-game #no {font-size:17px;min-height:46px}
+body.view-heart {padding:0}
+.view-heart canvas:not(#night-sky) {display:block;opacity:.71}
+.view-heart .heart-caption {position:fixed;bottom:12%;width:100%;text-align:center;letter-spacing:.16em;text-shadow:0 2px 6px #101733;pointer-events:none}
+/* Notes */
+.view-message .note {transform:none}
+.view-message .note.sending {transform:rotate(-8deg) translateY(-40px) scale(.6)}
+.view-message textarea {color:var(--dark);caret-color:var(--gold);background:repeating-linear-gradient(transparent 0 33px,#e1dbff30 33px 34px);border-radius:0}
+.view-message textarea::placeholder {color:#bdc1de}
+.view-message .status {color:var(--gold)}
+.view-message .delivered {padding:40px}
+/* Birthday */
+.night:not(.view-game) :is(.container,.page) {min-height:calc(100svh - var(--nav-height));padding:32px 20px}
+.night .card {max-width:780px}
+.night .card::before,.night .birthday-title::after,.night .birthday-girl::after,.night .birthday-girl::before {display:none}
+.night .birthday-girl {color:var(--gold);letter-spacing:.16em}
+.night .unit {background:#fff7ec;border:none}
+.night .unit :is(.value,.label) {color:#282f58}
+.night .message-container {background:transparent;border:0;box-shadow:none;min-height:0;padding:18px 0 0}
+.night .message {min-height:0;padding:0;color:#fff1ce}
+.night .photo-container {border:0;border-radius:0;box-shadow:none;overflow:visible}
+.night .photo-container img {object-fit:contain}
+.night .balloon {opacity:.35}
+/* May 20 */
+.view-love-520 .scene-copy {text-shadow:none}
+.view-love-520 .kicker,.view-love-520 .signature,.view-love-520 .letter-panel h2 {color:var(--gold)}
+.view-love-520 .letter-panel {background:#24294f;scrollbar-color:#c9bedb transparent}
+.view-love-520 .letter-panel p {color:var(--dark)}
+.view-love-520 .petal:nth-child(n) {background:var(--gold);clip-path:polygon(50% 0,63% 38%,100% 50%,63% 61%,50% 100%,37% 62%,0 50%,37% 38%);box-shadow:none}
+.view-love-520 .envelope-base {background:linear-gradient(145deg,transparent 49.5%,#8e8dce 50%) left bottom/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#aaa8e3 50%) right bottom/50% 100% no-repeat,#60649f}
+.view-love-520 .envelope-flap {background:linear-gradient(#f1eaff,#bcbaf3)}
+.view-love-520 .envelope-seal {background:linear-gradient(135deg,#ffc068,#ffe8b7)}
+@media(max-width:740px){
+  body.night {--nav-height:112px}
+  .star-nav {flex-direction:column;justify-content:center;padding:0 10px;gap:10px}
+  .star-nav nav {width:100%;justify-content:space-evenly;gap:4px}
+  .star-nav nav a {font-size:14px}
+  .night .card {padding:26px 16px}
+  .night .birthday-title {font-size:30px}
+  .night .birthday-girl {font-size:24px}
+  .night .timer {grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .night .unit {padding:15px 2px}
+  .night .unit .value {font:600 clamp(22px,6vw,30px) Arial}
+  .night .unit .label {font-size:13px}
+  .view-message .note {padding:24px 18px}
+  .view-love-520 .envelope-area {min-height:420px;overflow:visible}
+  .view-love-520 .is-open .envelope-area {min-height:65vh}
+}
+body.view-game {box-sizing:border-box;height:auto;display:flex;justify-content:center;align-items:center}
+.view-game .container {position:static;transform:none;padding:15px 0 6vh}
+.view-birthday .content-section {margin:10px 0}
+.view-birthday .message-container {margin:8px 0}
+.view-birthday .footer-note {margin-top:16px;font-size:15px}
+.view-birthday .balloons-container {z-index:-1}
+.view-love-520 .scene-copy h1 span {display:block;white-space:nowrap}
+.view-love-520 .scene-copy h1 {line-height:1.2;font-size:clamp(38px,5.2vw,78px)}
+.view-love-520 .letter-panel {width:100%}
+.view-love-520 .is-open .letter-panel {transform:none;top:0;bottom:auto}
+.view-love-520 .is-open .envelope-button {visibility:hidden}
+.view-heart .heart-caption {bottom:8%}
+@media(max-width:740px){
+  .star-nav {gap:3px}
+  .view-birthday .content-section {flex-direction:row;gap:0}
+  .view-birthday .content-section>div {width:46%;height:128px}
+  .view-birthday .message {font-size:17px}
+  .view-game #question {font-size:clamp(17px,4.6vw,26px)}
+}
+.view-birthday .balloons-container {overflow:hidden}
+.view-birthday .confetti {max-width:1vw}
+body.view-birthday {overflow-x:clip}
+@media(max-width:365px){
+  .star-nav nav a {font-size:13px}
+  .star-nav {padding-inline:6px}
+}

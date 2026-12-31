@@ -1,177 +1,25 @@
-body {
-    background-color: #f1d5da;
-    /* 浅粉色 */
-    text-align: center;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+.view-game {text-align:center}
+.view-game .container {width:min(96%,680px)}
+.view-game #mainImage {
+  width:min(70vw,34svh,300px);
+  aspect-ratio:1;
+  background:url('../img/sun-emotions.png') 0 0 / 300% 300% no-repeat;
+  margin:0 auto;
+  filter:drop-shadow(0 6px 22px #ffa64038);
 }
-
-.container {
-    width: 90%;
-    /* 适应手机屏幕宽度 */
+.sender {color:#ffdfa1;letter-spacing:.16em;font-size:14px;margin:14px 0}
+#question {font-size:clamp(19px,3vw,30px);line-height:1.5;margin:0 0 28px;text-wrap:balance}
+.buttons:not([hidden]) {display:flex;justify-content:center;align-items:center;gap:16px}
+.buttons button,.return-home {padding:12px 22px;min-width:104px}
+#no {flex:none;white-space:nowrap}
+body.view-game #yes {
+  --growth:0;
+  width:calc(124px + var(--growth) * 24px);
+  max-width:100%;
+  height:calc(52px + var(--growth) * 7px);
+  font-size:calc(17px + var(--growth) * 1px);
+  transition:width .2s ease,height .2s ease,font-size .2s ease;
 }
-
-#mainImage {
-    width: 100%;
-    /* 图片宽度自适应容器 */
-    max-width: 200px;
-    /* 最大宽度限制 */
-    border-radius: 16px;
-    /* 照片圆角 */
-    transition: all 0.3s ease;
-}
-
-h1 {
-    font-size: 5vw;
-    /* 字体大小根据视口宽度变化 */
-    color: #68495b;
-    margin: 20px 0;
-    /* 增加上下间距 */
-    text-wrap: balance;
-    /* 长问题换行时两行等长，避免末尾单字成行 */
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-button {
-    box-sizing: border-box;
-    font-size: 4vw;
-    /* 字体大小根据视口宽度变化 */
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin: 10px;
-    transition: width 0.2s ease-in-out, height 0.2s ease-in-out,
-        background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-}
-
-.buttons {
-    display: flex;
-    flex-direction: column;
-    /* 两个按钮上下排列，Yes 变大时把 No 往下推 */
-    align-items: center;
-}
-
-#yes {
-    box-sizing: border-box;
-    flex-shrink: 0;
-    /* 初始就比“？你认真的吗…”的七个字符加左右内边距宽 16px。 */
-    width: calc(7em + 56px);
-    max-width: calc(100% - 20px);
-    transition: width 0.2s ease-in-out, height 0.2s ease-in-out;
-    background-color: #d4818e;
-    /* 粉色 */
-    color: white;
-}
-
-#no {
-    flex-shrink: 0;
-    white-space: nowrap;
-    background-color: #6784b1;
-    /* 蓝色 */
-    color: white;
-    position: relative;
-}
-
-.yes-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #ffdae0;
-    /* 粉色 */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.yes-text {
-    font-size: 7vw;
-    /* 字体大小根据视口宽度变化 */
-}
-
-.yes-image {
-    width: 50%;
-    /* 图片宽度自适应容器 */
-    max-width: 300px;
-    /* 最大宽度限制 */
-    border-radius: 16px;
-    /* 照片圆角 */
-}
-
-/* 电脑端样式优化 */
-@media (min-width: 768px) {
-    body {
-        display: block;
-    }
-
-    .container {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 90%;
-        max-width: none;
-    }
-
-    #mainImage {
-        width: 200px;
-        /* 固定图片宽度 */
-    }
-
-    h1 {
-        font-size: 28px;
-        /* 固定字体大小 */
-        margin: 20px auto;
-    }
-
-    button {
-        font-size: 18px;
-        /* 固定字体大小 */
-    }
-
-    .buttons {
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .yes-text {
-        font-size: 36px;
-        /* 固定字体大小 */
-    }
-
-    .yes-image {
-        width: 300px;
-        /* 固定图片宽度 */
-    }
-}
-#backButton {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000; /* 确保在成功页面上方 */
-}
-.back-button {
-  margin-top: 20px;
-  padding: 10px 20px;
-  font-size: 18px;
-  border: none;
-  border-radius: 8px;
-  background: #ff6aa0;
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-.back-button:hover { background: #ff3b8d; }
+@media(prefers-reduced-motion:reduce){body.view-game #yes {transition:none}}
+.return-home:not([hidden]) {display:inline-block;text-decoration:none}
+@media(max-width:440px){.buttons:not([hidden]) {flex-direction:column}}

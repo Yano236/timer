@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>生日快乐 | Always Following dxy</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>生日快乐 | 曼天星</title>
+
   <style>
     * {
       margin: 0;
@@ -12,7 +12,7 @@
       box-sizing: border-box;
       font-family: 'Poppins', 'Segoe UI', sans-serif;
     }
-    
+
     :root {
       --primary: #ff3b8d;
       --secondary: #ff8cc6;
@@ -20,7 +20,7 @@
       --light: #fff9fb;
       --nav-height: 70px;
     }
-    
+
     body {
       background: linear-gradient(135deg, #ffd8e9, #ffeef5);
       min-height: 100vh;
@@ -28,60 +28,9 @@
       overflow-x: hidden;
       position: relative;
     }
-    
+
     /* 导航栏样式 */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--nav-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 40px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-      z-index: 1000;
-    }
-    
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 1.4rem;
-      color: var(--dark);
-    }
-    
-    .logo-img {
-      height: 45px;
-      width: auto;
-      border-radius: 8px;
-    }
-    
-    .nav-links {
-      display: flex;
-      gap: 15px;
-    }
-    
-    .nav-link {
-      text-decoration: none;
-      padding: 8px 18px;
-      border-radius: 30px;
-      font-weight: 500;
-      color: var(--dark);
-      transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-    }
-    
-    .nav-link:hover, .nav-link.active {
-      background: var(--primary);
-      color: white;
-    }
-    
+
     /* 主内容区 */
     .container {
       padding-top: var(--nav-height);
@@ -94,7 +43,7 @@
       text-align: center;
       position: relative;
     }
-    
+
     .card {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
@@ -109,7 +58,7 @@
       overflow: hidden;
       z-index: 2;
     }
-    
+
     .card::before {
       content: "";
       position: absolute;
@@ -119,7 +68,7 @@
       height: 6px;
       background: linear-gradient(90deg, var(--primary), var(--secondary));
     }
-    
+
     .birthday-title {
       color: var(--primary);
       font-size: 3.2rem;
@@ -127,7 +76,7 @@
       position: relative;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
-    
+
     .birthday-title::after {
       content: "";
       display: block;
@@ -137,7 +86,7 @@
       margin: 15px auto;
       border-radius: 2px;
     }
-    
+
     .birthday-girl {
       font-size: 2.8rem;
       color: var(--dark);
@@ -146,15 +95,15 @@
       position: relative;
       display: inline-block;
     }
-    
+
     .birthday-girl::before, .birthday-girl::after {
       content: "❤";
       color: var(--primary);
       margin: 0 15px;
       font-size: 1.8rem;
     }
-    
-    /* 内容展示区域 - 蛋糕和照片平行排列 */
+
+    /* 内容展示区域 - 蛋糕和星星平行排列 */
     .content-section {
       display: flex;
       justify-content: center;
@@ -163,7 +112,7 @@
       margin: 30px 0;
       flex-wrap: wrap;
     }
-    
+
     .photo-container {
       width: 200px;
       height: 200px;
@@ -174,13 +123,13 @@
       position: relative;
       animation: float 3s ease-in-out infinite;
     }
-    
+
     .photo-container img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    
+
     .cake-container {
       position: relative;
       width: 220px;
@@ -189,7 +138,7 @@
       align-items: center;
       justify-content: center;
     }
-    
+
     .cake {
       font-size: 7rem;
       position: relative;
@@ -197,7 +146,7 @@
       animation: float 3s ease-in-out infinite;
       color: var(--primary);
     }
-    
+
     .message-container {
       background: rgba(255, 255, 255, 0.7);
       backdrop-filter: blur(5px);
@@ -211,7 +160,7 @@
       align-items: center;
       justify-content: center;
     }
-    
+
     .message {
       font-size: 1.8rem;
       line-height: 1.8;
@@ -226,19 +175,19 @@
       transform: translateY(20px);
       transition: all 0.8s ease;
     }
-    
+
     .message.active {
       opacity: 1;
       transform: translateY(0);
     }
-    
+
     .footer-note {
       margin-top: 30px;
       font-size: 1.2rem;
       color: var(--dark);
       font-style: italic;
     }
-    
+
     /* 气球样式 */
     .balloons-container {
       position: fixed;
@@ -249,7 +198,7 @@
       pointer-events: none;
       z-index: 1;
     }
-    
+
     .balloon {
       position: absolute;
       width: 100px;
@@ -259,7 +208,7 @@
       background-position: center;
       animation: floatBalloon linear infinite;
     }
-    
+
     @keyframes floatBalloon {
       0% {
         transform: translateY(100vh) translateX(0px);
@@ -268,27 +217,27 @@
         transform: translateY(-100px) translateX(20px);
       }
     }
-    
+
     /* 动画效果 */
     @keyframes float {
       0% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-15px) rotate(5deg); }
       100% { transform: translateY(0px) rotate(0deg); }
     }
-    
+
     @keyframes pulse {
       0% { transform: scale(1); }
       70% { transform: scale(1.1); }
       100% { transform: scale(1); }
     }
-    
+
     @keyframes fall {
       to {
         transform: translateY(100vh) rotate(720deg);
         opacity: 0;
       }
     }
-    
+
     /* 爱心动画 */
     .heart {
       position: absolute;
@@ -298,7 +247,7 @@
       opacity: 0.8;
       z-index: 1;
     }
-    
+
     .hearts-container {
       position: absolute;
       top: 0;
@@ -308,7 +257,7 @@
       pointer-events: none;
       z-index: 1;
     }
-    
+
     /* 彩色纸屑 */
     .confetti {
       position: absolute;
@@ -319,106 +268,85 @@
       top: -20px;
       z-index: 0;
     }
-    
+
     /* 响应式设计 */
     @media (max-width: 768px) {
-      .navbar {
-        padding: 0 20px;
-      }
-      
-      .nav-links {
-        gap: 8px;
-      }
-      
-      .nav-link {
-        padding: 6px 12px;
-        font-size: 0.9rem;
-      }
-      
+
       .card {
         padding: 30px 20px;
         max-width: 95%;
       }
-      
+
       .birthday-title {
         font-size: 2.4rem;
       }
-      
+
       .birthday-girl {
         font-size: 2.2rem;
       }
-      
+
       .content-section {
         flex-direction: column;
         gap: 30px;
       }
-      
+
       .photo-container {
         width: 150px;
         height: 150px;
       }
-      
+
       .cake-container {
         width: 150px;
         height: 150px;
       }
-      
+
       .cake {
         font-size: 5rem;
       }
-      
+
       .message-container {
         padding: 20px;
       }
-      
+
       .message {
         font-size: 1.4rem;
       }
     }
-    
+
     @media (max-width: 480px) {
-      .logo span {
-        display: none;
-      }
-      
+
       .birthday-title {
         font-size: 2rem;
       }
-      
+
       .birthday-girl {
         font-size: 1.8rem;
       }
-      
+
       .photo-container {
         width: 120px;
         height: 120px;
       }
-      
+
       .cake-container {
         width: 120px;
         height: 120px;
       }
-      
+
       .cake {
         font-size: 4rem;
       }
     }
   </style>
+  <link rel="icon" href="img/star.svg">
+  <link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body class="night view-birthday">
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <script src="festival-links.js"></script>
+  <script src="theme.js"></script>
+  <script src="sky.js"></script>
   <!-- 导航栏 -->
-  <nav class="navbar">
-    <div class="logo">
-      <img src="./images2/logo.png" alt="Logo" class="logo-img">
-      <span>Always Following dxy</span>
-    </div>
-    <div class="nav-links">
-      <a href="index.html?skipIntro=1" class="nav-link">首页</a>
-      <a href="game.html" class="nav-link">互动小游戏</a>
-      <a href="heart.html" class="nav-link">瞅瞅金博的心脏</a>
-      <a href="birthday-countdown.html" class="nav-link" data-festival-link>生日倒计时</a>
-    </div>
-  </nav>
 
   <!-- 气球容器 -->
   <div class="balloons-container" id="balloonsContainer"></div>
@@ -426,188 +354,172 @@
   <!-- 主内容区 -->
   <div class="container">
     <div class="card">
-      <h1 class="birthday-title">🎂生日快乐🎂</h1>
-      <div class="birthday-girl">丁香鱼</div>
-      
-      <!-- 内容展示区域 - 蛋糕和照片平行排列 -->
+      <h1 class="birthday-title">生日快乐</h1>
+      <div class="birthday-girl">蒋曼</div>
+
+      <!-- 内容展示区域 - 蛋糕和星星平行排列 -->
       <div class="content-section">
-        <!-- 照片展示区域 -->
+        <!-- 星星展示区域 -->
         <div class="photo-container">
-          <img src="img/selfphoto.jpg" alt="丁香鱼" id="birthdayPhoto">
+          <img src="img/xiaomantou.png" alt="戴草帽的小曼头" id="birthdayPhoto">
         </div>
-        
+
         <!-- 蛋糕区域 -->
         <div class="cake-container">
           <div class="hearts-container" id="heartsContainer"></div>
           <div class="cake">
-            <i class="fas fa-birthday-cake"></i>
+            🎂
           </div>
         </div>
       </div>
-      
+
       <div class="message-container">
-        <div class="message" id="currentMessage">今天的主角，是我最偏爱的你。生日快乐。</div>
+        <div class="message" id="currentMessage">十月九日，今天的主角是蒋曼。</div>
       </div>
-      
+
       <div class="footer-note">
-        ❤ 特别的日子，送给我最心动的你 ❤
+        ❤ 愿你的每一岁，都有星光相伴 ❤
       </div>
     </div>
   </div>
-  
-  <script src="./festival-links.js"></script>
+
   <script>
     // 创建气球
     function createBalloons() {
       const container = document.getElementById('balloonsContainer');
       const balloonTypes = [
-        'img/ballon1.svg',
-        'img/ballon2.svg',
-        'img/ballon3.svg'
+        'img/star.svg'
       ];
-      
-      // 创建30个气球
-      for (let i = 0; i < 30; i++) {
+
+      // 创建飘动的星星
+      for (let i = 0; i < 12; i++) {
         const balloon = document.createElement('div');
         balloon.className = 'balloon';
-        
+
         // 随机选择气球图片
         const balloonType = balloonTypes[Math.floor(Math.random() * balloonTypes.length)];
         balloon.style.backgroundImage = `url(${balloonType})`;
-        
+
         // 随机位置
         balloon.style.left = `${Math.random() * 100}%`;
-        
+
         // 随机大小
-        const size = 60 + Math.random() * 60;
+        const size = 18 + Math.random() * 26;
         balloon.style.width = `${size}px`;
         balloon.style.height = `${size * 1.2}px`;
-        
+
         // 随机动画时长和延迟
         const duration = 15 + Math.random() * 20;
-        const delay = Math.random() * 5;
+        const delay = -Math.random() * duration;
         balloon.style.animation = `floatBalloon ${duration}s linear ${delay}s infinite`;
-        
+
         container.appendChild(balloon);
       }
     }
-    
+
     // 创建围绕蛋糕旋转的爱心
     function createHearts() {
       const container = document.getElementById('heartsContainer');
       const heartCount = 10;
-      const radius = 100; // 旋转半径
-      
+      const radius = Math.min(container.clientWidth, container.clientHeight) * 0.42;
+
       for (let i = 0; i < heartCount; i++) {
         const heart = document.createElement('div');
         heart.className = 'heart';
-        heart.innerHTML = '<i class="fas fa-heart"></i>';
-        
+        heart.textContent = '✦';
+
         // 计算爱心位置
         const angle = (i / heartCount) * 2 * Math.PI;
-        const x = Math.cos(angle) * radius - 14;
-        const y = Math.sin(angle) * radius;
-        
+        const x = Math.cos(angle) * radius - 8;
+        const y = Math.sin(angle) * radius - 8;
+
         heart.style.left = `calc(50% + ${x}px)`;
         heart.style.top = `calc(50% + ${y}px)`;
-        
+
         // 随机大小
         const size = 0.8 + Math.random() * 0.5;
         heart.style.fontSize = `${size}rem`;
-        
+
         // 随机动画延迟
         heart.style.animationDelay = `${Math.random() * 2}s`;
-        
+
         container.appendChild(heart);
       }
     }
-    
+
     // 创建彩色纸屑效果
     function createConfetti() {
-      const colors = ['#ff3b8d', '#ff8cc6', '#ffeb3b', '#4caf50', '#2196f3'];
-      
+      const colors = ['#ffde9e', '#bdb8ff', '#fff6df', '#97ceff', '#e7caff'];
+
       setInterval(() => {
         const confetti = document.createElement('div');
         confetti.className = 'confetti';
-        
+
         // 随机位置
-        confetti.style.left = `${Math.random() * 100}%`;
-        
+        confetti.style.left = `${2 + Math.random() * 96}%`;
+
         // 随机颜色
         confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        
+
         // 随机大小
         const size = 5 + Math.random() * 10;
         confetti.style.width = `${size}px`;
         confetti.style.height = `${size}px`;
-        
+
         // 随机动画时长
         const duration = 3 + Math.random() * 5;
         confetti.style.animation = `fall ${duration}s linear forwards`;
-        
+
         document.body.appendChild(confetti);
-        
+
         // 动画结束后移除元素
         setTimeout(() => {
           confetti.remove();
         }, duration * 1000);
       }, 100);
     }
-    
+
     // 祝福消息
     const messages = [
-      "生日快乐，今天我不讲道理地偏心你，蛋糕、鲜花和拥抱都先给你。",
-      "一看到你笑，我这一天就先甜了一半，所以今天请继续负责可爱。",
-      "把最热烈的祝福送给丁香鱼，愿你被爱包围，也被明目张胆地宠着。",
-      "今天是属于丁香鱼的特别日子，愿望要灵，蛋糕要甜，而我会一直站在你身边。",
-      "如果今天只能许一个愿，我希望你从早到晚都开心，连晚风都舍不得惹你不高兴。",
-      "你一靠近，我的心就会变软，所以生日这天更想把全部温柔都交给你。",
-      "在我眼里，丁香鱼一直都是最值得认真喜欢、认真偏爱、认真珍藏的人。",
-      "想把所有闪闪发光的词都送给你，因为你本来就比烛光更耀眼。",
-      "今天你可以多撒一点娇，多要一点抱抱，我都会很配合地宠你到底。",
-      "你是我生活里最柔软的那部分，也是我忍不住想一直靠近的心动。",
-      "愿丁香鱼一路被爱、一路生花，把每个平凡日子都过成会发光的纪念。",
-      "只要你开开心心，我的世界就会跟着亮起来，连空气都像加了糖。",
-      "我的祝福没有复杂的花样，不过是希望你一直被温柔照着，被幸福抱着。",
-      "如果幸福有形状，那它今天一定是你捧着蛋糕时，眼里亮起来的样子。",
-      "第一口蛋糕给你，第一句生日快乐给你，今天最偏爱的眼神也全部给你。",
-      "你就是我怎么看都看不够的小风景，越靠近，越觉得心动得不像话。",
-      "愿我的陪伴像一盏小灯，安安静静亮着，陪你走过每个想被记住的时刻。",
-      "从这个生日开始，到以后的很多很多天，我都想继续把最甜的话和最真的爱留给你。"
+      "小曼酱，生日快乐！今天的第一块蛋糕归你。",
+      "十月九日，曼天星负责许愿，我负责替你保密。",
+      "今天的小曼头，允许多加一勺甜。",
+      "愿你喜欢的歌刚好唱到副歌，想见的人刚好有空。",
+      "要是蜡烛吹不灭，就偷偷多许一个愿。"
     ];
 
     // 显示祝福消息
     function showMessages() {
       const messageElement = document.getElementById('currentMessage');
       let index = 0;
-      
+
       function showNextMessage() {
         // 移除活动类以触发动画重置
         messageElement.classList.remove('active');
-        
+
         // 短暂延迟后更新内容并添加活动类
         setTimeout(() => {
           // 将消息中的换行符转换为HTML的<br>标签
           const formattedMessage = messages[index].replace(/\n/g, '<br>');
           messageElement.innerHTML = formattedMessage;
-          
+
           // 强制重排以重新触发动画
           void messageElement.offsetWidth;
-          
+
           messageElement.classList.add('active');
-          
+
           // 移动到下一条消息
           index = (index + 1) % messages.length;
-          
+
           // 设置下一条消息的显示时间
           setTimeout(showNextMessage, 3000);
         }, 500);
       }
-      
+
       // 显示第一条消息
       showNextMessage();
     }
-    
+
     // 初始化
     document.addEventListener('DOMContentLoaded', () => {
       createBalloons();

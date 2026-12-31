@@ -4,25 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>可以捏南京第一美少女的萌萌圆脸吗？</title>
+    <title>小曼头，今晚一起去看星星吗？</title>
     <link rel="stylesheet" href="./css_game/style.css">
+  <link rel="icon" href="img/star.svg">
+  <link rel="stylesheet" href="theme.css">
 </head>
 
-<body>
-    <div class="container">
-        <!-- 修改为绝对路径 -->
-         <img id="mainImage" src="./images3/cat.png" alt="猫猫">   
-        <h1 id="question">可以捏南京第一美少女的萌萌圆脸吗？</h1>
-        <div class="buttons">
-            <button id="yes">可以</button>
-            <button id="no">不要</button>
-        </div>
+<body class="night view-game">
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <script src="festival-links.js"></script>
+  <script src="theme.js"></script>
+  <script src="sky.js"></script>
+  <main class="container">
+    <div id="mainImage" role="img" aria-label="满怀期待的小太阳"></div>
+    <p class="sender">来自金博的小邀约</p>
+    <h1 id="question" aria-live="polite">小曼头，今晚一起去看星星吗？</h1>
+    <div class="buttons">
+      <button id="yes">可以</button>
+      <button id="no">不要</button>
     </div>
-
-    <!-- 添加返回按钮，初始隐藏 -->
-    <button id="backButton" class="back-button" style="display: none;">返回主页</button>
-
-    <script src="./js_game/script.js" defer></script>
+    <a class="return-home" href="index.html" hidden>返回主页</a>
+  </main>
+  <script src="./js_game/script.js"></script>
 </body>
-
 </html>

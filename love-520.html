@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>520 给丁香鱼的信 | Always Following dxy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=ZCOOL+XiaoWei&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <title>520 给蒋曼的信 | 曼天星</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -65,71 +63,6 @@
       background-size: 170px 190px, 240px 220px;
       opacity: 0.58;
       animation: twinkle 5.5s ease-in-out infinite;
-    }
-
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 10;
-      width: 100%;
-      height: var(--nav-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 40px;
-      background: rgba(255, 255, 255, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.62);
-      box-shadow: 0 14px 38px rgba(88, 17, 47, 0.1);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--wine);
-      font-family: "Poppins", sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-
-    .logo-img {
-      width: auto;
-      height: 45px;
-      border-radius: 8px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 15px;
-    }
-
-    .nav-link {
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 18px;
-      border: 1px solid rgba(88, 17, 47, 0.08);
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.68);
-      color: var(--wine);
-      font-family: "Poppins", "Noto Serif SC", sans-serif;
-      font-size: 0.98rem;
-      font-weight: 600;
-      line-height: 1.15;
-      text-decoration: none;
-      transition: transform 0.24s ease, background 0.24s ease, color 0.24s ease;
-      white-space: nowrap;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      background: var(--rose);
-      color: #fff;
-      transform: translateY(-1px);
     }
 
     .page {
@@ -500,39 +433,6 @@
         --nav-height: 104px;
       }
 
-      .navbar {
-        height: var(--nav-height);
-        align-items: stretch;
-        justify-content: center;
-        flex-direction: column;
-        gap: 8px;
-        padding: 10px 14px;
-      }
-
-      .logo {
-        justify-content: center;
-        font-size: 1.05rem;
-        gap: 8px;
-      }
-
-      .logo-img {
-        height: 32px;
-      }
-
-      .nav-links {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        width: min(100%, 430px);
-      }
-
-      .nav-link {
-        min-height: 34px;
-        padding: 7px 8px;
-        border-radius: 12px;
-        font-size: 0.82rem;
-      }
-
       .page {
         padding: calc(var(--nav-height) + 22px) 16px 28px;
         place-items: start center;
@@ -596,15 +496,6 @@
         --nav-height: 122px;
       }
 
-      .navbar {
-        padding: 10px 12px 12px;
-        gap: 9px;
-      }
-
-      .logo span {
-        font-size: 0.95rem;
-      }
-
       .page {
         padding-inline: 16px;
       }
@@ -644,29 +535,23 @@
       }
     }
   </style>
+  <link rel="icon" href="img/star.svg">
+  <link rel="stylesheet" href="theme.css">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="logo">
-      <img src="./images2/logo.png" alt="Logo" class="logo-img">
-      <span>Always Following dxy</span>
-    </div>
-    <div class="nav-links">
-      <a href="index.html?skipIntro=1" class="nav-link">首页</a>
-      <a href="game.html" class="nav-link">互动小游戏</a>
-      <a href="heart.html" class="nav-link">瞅瞅金博的心脏</a>
-      <a href="birthday-countdown.html" class="nav-link active" data-festival-link>520情书</a>
-    </div>
-  </nav>
+<body class="night view-love-520">
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <script src="festival-links.js"></script>
+  <script src="theme.js"></script>
+  <script src="sky.js"></script>
 
   <div class="petal-field" id="petalField" aria-hidden="true"></div>
 
   <main class="page">
     <section class="romance-stage" id="romanceStage" aria-labelledby="pageTitle">
       <div class="scene-copy">
-        <div class="kicker">May 20 · For dxy</div>
-        <h1 id="pageTitle"><span>写给</span><span>丁香鱼的 520</span></h1>
-        <p>今天所有温柔都慢下来，只等丁香鱼亲手拆开这一封信。它不大，但里面装着我这几十天的心动、想念，和往后几十年的认真。</p>
+        <div class="kicker">May 20 · For Jiang Man</div>
+        <h1 id="pageTitle"><span>写给</span><span>蒋曼的 520</span></h1>
+        <p>有句话，想等你拆开信再说。</p>
       </div>
 
       <div class="envelope-area">
@@ -676,22 +561,19 @@
           <span class="envelope-seal" aria-hidden="true"></span>
         </button>
 
-        <article class="letter-panel" id="loveLetter" aria-label="写给丁香鱼的情书">
-          <h2 class="typed">致我最最喜欢的丁香鱼：</h2>
-          <p class="typed">丁香鱼，520 快乐。</p>
-          <p class="typed">过去这几十天，明明只是一小段日子，却像被我偷偷珍藏起来的一整本春天。我记得你说过的每一句笨笨的话，记得你特别乖地靠近我、特别懂事地照顾我感受的样子，也记得那些忽然想抱抱你、忽然想亲亲你、忽然觉得“原来喜欢一个人可以这么具体”的瞬间。</p>
-          <p class="typed">我越来越确定，丁香鱼不是生活里偶然出现的一点甜，而是我想认真偏爱的人。你特别乖，特别懂事，心里又有自己的目标和光；你不是随便被人群淹没的女孩子，你有一种很少见的温柔、上进和灵气，让我越了解越觉得珍贵。</p>
-          <p class="typed">我喜欢你可爱的时候，也喜欢你认真努力的时候。你从来没有对我发过脾气，总是很柔软、很体贴、很会让我心疼；明明自己也在努力变好，却还愿意把温柔分给我。这样的你，真的与众不同，真的值得被认真疼爱。</p>
-          <p class="typed">我也会记得我们靠得很近的时候。亲到丁香鱼的那一刻，我心里会安静下来，又会很热烈；抱着你的时候，能感觉到你软软的信任和甜甜的依赖。那些亲密的瞬间不是随便的心动，而是我更想保护你、更想珍惜你、更想把你放在未来里的理由。</p>
-          <p class="typed">未来几十年，我想和丁香鱼一起把日子过成我们自己的样子：一起吃很多顿饭，走很多段路，看很多次日落；在开心的时候第一个想到彼此，在累的时候也愿意靠近彼此。我想陪你过生日、过节、过普通星期三，也想在很久很久以后，仍然牵着你，说一句：还好当初是你。</p>
-          <p class="typed">所以这封信，是我认真盖上的小小承诺：我会更懂你一点，更疼你一点，更坚定一点。把浪漫留给你，把偏爱留给你，把往后的很多很多年，也都留给丁香鱼。</p>
-          <div class="signature typed">永远喜欢丁香鱼的我<br>2026.05.20</div>
+        <article class="letter-panel" id="loveLetter" aria-label="写给蒋曼的情书">
+          <h2 class="typed">小曼酱，展信好呀。</h2>
+          <p class="typed">给你起昵称这件事，我好像有点上瘾。</p>
+          <p class="typed">把蒋曼倒过来念，就有了小曼酱。路过早餐铺，看到一笼热气腾腾的小馒头，又想问问小曼头吃早饭了没。</p>
+          <p class="typed">还有一个名字，我想留到晚上再叫。</p>
+          <p class="typed">要是哪天我们一起去看星星，我说「今晚的曼天星真好看」，你记得回头看看我。</p>
+          <p class="typed">猜猜我在看谁？</p>
+          <div class="signature typed">金博<br>5 月 20 日</div>
         </article>
       </div>
     </section>
   </main>
 
-  <script src="./festival-links.js"></script>
   <script>
     const stage = document.getElementById("romanceStage");
     const envelopeButton = document.getElementById("envelopeButton");

@@ -1,80 +1,74 @@
-* {
-  padding: 0;
-  margin: 0;
+body.view-heart {overflow:hidden}
+.view-heart p {margin:0}
+.heart-caption {z-index:2}
+.entering .heart-caption {visibility:hidden}
+#intro {
+  position:fixed;inset:0;z-index:10;overflow:hidden;
+  display:grid;place-items:center;
+  --size:min(72vw,40vh,330px);
+  background:radial-gradient(circle at 50% 47%,#61518790,transparent 54%);
 }
-body {
-  background: #ff5555;
-  overflow: hidden;
-  margin: 0;
-  /* background-color: #000 !important; */
+.sun-stage,.secret,#intro p,.tunnel {grid-area:1/1;pointer-events:none}
+.sun-stage {width:var(--size);transform:translateY(-5vh)}
+.sun {
+  position:relative;aspect-ratio:1;
+  background:url('../img/sun-emotions.png') 0 0 / 300% 300% no-repeat;
+  transform-origin:52% 80%;
 }
-/**
-* 主容器
-*/
-div#main {
-  width: 100vw;
-  height: 100vh;
-  /* 全屏飘字层：裁掉右侧溢出的飘字，避免手机端页面被撑宽、导航栏跟着变宽 */
-  position: fixed;
-  top: 0;
-  left: 0;
-  overflow: hidden;
-  pointer-events: none; /* 不挡住 3D 爱心的拖拽 */
+.pin {
+  position:absolute;left:52%;top:80%;transform:translate(-50%,-50%);
+  color:#fff9cf;font:normal calc(var(--size) * .105)/1 serif;
+  text-shadow:0 0 5px #fff,0 0 14px #ffe18b,0 0 25px #ffbe42;
 }
-
-/**
-* 设置无限的动效
-* 单次动效时间3s
-*/
-
-heart {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    color: #FFF;
-    background: url('heart.png') no-repeat center center;
-    background-size: contain;
-    opacity: 1; /* 初始不透明 */
-    will-change: opacity; /* 优化动画性能 */
+#intro p {
+  transform:translateY(calc(var(--size) * .5 - 5vh + 36px));
+  font:600 clamp(18px,3vw,27px) "Songti SC",serif;
+  letter-spacing:.08em;text-shadow:0 2px 9px #161536;
 }
-
-/**
-* 用伪类在heart  content即是展示的文字效果
-*/
-heart::before {
-  position: absolute;
-  content: 'Miss You, dxy';
-  width: 200px;
-  height: 20px;
-  /* background: #e74c3c; */
-  border-radius: 50%;
-  transform: translateX(-10px);
+#skip {
+  position:absolute;bottom:7%;padding:9px 19px;border-radius:30px;
+  border:1px solid #ffe9be88;background:#202446ab;color:#fff0cd;
+  cursor:pointer;font:14px system-ui;
 }
-
-/**
-*用伪类在heart
-*/
-
-heart::after {
-  position: absolute;
-  content: '';
-  width: 20px;
-  height: 20px;
-  /* background: #e74c3c; */
-  border-radius: 50%;
-  transform: translateY(-10px);
+.tunnel {position:absolute;inset:0;perspective:440px;opacity:0;background:radial-gradient(circle,#fff0bd 0%,#b093ae 9%,#473f7a 40%,#121932 85%)}
+.tunnel i {
+  position:absolute;left:50%;top:50%;width:2px;height:16px;
+  background:linear-gradient(transparent,#ffebbd);border-radius:50%;
+  opacity:0;transform-origin:top;
 }
-
-/**
-* 改变透明度
-*/
-@keyframes opacity {
-  25%,
-  75% {
-      opacity: 1;
-  }
-  50%,
-  100% {
-      opacity: .5;
-  }
+.secret {width:min(33vw,21vh,170px);opacity:0;filter:drop-shadow(0 0 24px #ffdc8a)}
+.entering canvas:not(#night-sky) {visibility:hidden}
+.playing .sun {animation:enterSun 2.2s both}
+.playing .pin {animation:pulse .65s ease-in-out alternate 3}
+.playing #intro p {animation:hideText .4s 1.1s both}
+.playing .tunnel {animation:through 1.8s 1.5s both}
+.playing .tunnel i {animation:fly 1.05s var(--delay) ease-in both}
+.playing .secret {animation:star 1.9s 2.35s both}
+.playing #intro {background:none}
+@keyframes enterSun {
+  0% {transform:translateY(3%) scale(.88)}
+  22% {transform:translateY(-2%) scale(1.03)}
+  48% {transform:none;animation-timing-function:cubic-bezier(.65,0,.95,.5)}
+  100% {transform:translate(-2%,calc(5vh - var(--size)*.3)) scale(16)}
 }
+@keyframes pulse {to{transform:translate(-50%,-50%) scale(1.55)}}
+@keyframes hideText {to{opacity:0}}
+@keyframes through {0%,100%{opacity:0}30%,68%{opacity:1}}
+@keyframes fly {
+  0% {transform:rotate(var(--angle)) translate3d(0,var(--radius),-1700px)}
+  20%,85% {opacity:1}
+  100% {transform:rotate(var(--angle)) translate3d(0,var(--radius),435px);opacity:0}
+}
+@keyframes star {
+  0% {opacity:0;transform:scale(.06) rotate(-22deg)}
+  32%,57% {opacity:1;transform:scale(1)}
+  100% {opacity:0;transform:scale(.12)}
+}
+.revealing .sun-stage,.revealing #intro p {visibility:hidden}
+.revealing canvas:not(#night-sky) {visibility:visible;animation:heartbeatIn 1.2s ease-out both}
+@keyframes heartbeatIn {from{transform:scale(.14);opacity:0}to{transform:none;opacity:.71}}
+body.view-heart #messages {
+  position:fixed;inset:0;z-index:1;width:100%;height:100%;
+  pointer-events:none;opacity:1;animation:none;
+}
+@media(prefers-reduced-motion:reduce){#intro {display:none}}

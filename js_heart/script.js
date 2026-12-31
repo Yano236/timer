@@ -9,9 +9,9 @@ const camera = new THREE.PerspectiveCamera(
 );
 
 const renderer = new THREE.WebGLRenderer({
-  antialias: true
+  alpha: true, antialias: true
 });
-renderer.setClearColor(0xff5555);
+renderer.setClearColor(0x000000, 0);
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
@@ -95,7 +95,7 @@ function createHeartGeometry(uSegments = 128, vSegments = 96) {
 }
 
 heart = new THREE.Mesh(createHeartGeometry(), new THREE.MeshBasicMaterial({
-  color: 0xff5555
+  color: 0xcd4353
 }));
 group.add(heart);
 originHeart = Array.from(heart.geometry.attributes.position.array);
@@ -104,7 +104,7 @@ sampler = new THREE.MeshSurfaceSampler(new THREE.Mesh(heart.geometry.toNonIndexe
 let positions = [];
 const geometry = new THREE.BufferGeometry();
 const material = new THREE.LineBasicMaterial({
-  color: 0xffffff
+  color: 0xff9391
 });
 const lines = new THREE.LineSegments(geometry, material);
 group.add(lines);
@@ -148,7 +148,8 @@ gsap.timeline({
   duration: 0.6,
   ease: 'power3.out'
 });
-gsap.to(group.rotation, {
+const heartSpin = gsap.to(group.rotation, {
+  paused: true,
   y: Math.PI * 2,
   duration: 12,
   ease: 'none',
@@ -177,6 +178,7 @@ function render(a) {
   
   controls.update();
   renderer.render(scene, camera);
+  if (heartMessages.enabled) heartMessages.draw(a, heart, camera, renderer.domElement);
 }
 
 window.addEventListener("resize", onWindowResize, false);
@@ -189,4 +191,4 @@ function onWindowResize() {
 
 // 依赖上面的 Grass / beat / render，放在文件末尾启动
 init();
-renderer.setAnimationLoop(render);
+render(0);
