@@ -26,6 +26,20 @@ output{font-size:16px;line-height:1.8;letter-spacing:1px;text-shadow:0 1px 5px #
 @media(max-width:384px){#fliptimer{zoom:.83}}
 #gift{margin-top:22px;padding:11px 23px;color:#362550;background:linear-gradient(115deg,#fff0be,#ffc795);border-radius:30px;text-decoration:none;font-size:15px;box-shadow:0 4px 26px #ffdd8e40}
 #gift:hover{box-shadow:0 4px 30px #ffdd8e88}
+.letter{width:min(640px,94%);margin-top:32px;text-align:left;color:#39304b;background:linear-gradient(115deg,#fffbf0,#ffefd9);border-radius:12px;box-shadow:0 12px 36px #1716354d}
+.letter summary{display:flex;align-items:center;gap:14px;padding:20px clamp(14px,4vw,32px);cursor:pointer;list-style:none;border-radius:12px}
+.letter summary::-webkit-details-marker{display:none}
+.letter summary:focus-visible{outline:3px solid #ffda92;outline-offset:4px}
+.letter summary svg{width:48px;flex:none;transition:transform .2s}
+.letter summary:hover svg{transform:rotate(-6deg)}
+.letter strong{font:600 clamp(16px,3vw,21px) "Songti SC",serif;letter-spacing:.05em}
+.letter summary::after{content:"拆信 ↓";margin-left:auto;font:14px system-ui;color:#855038;white-space:nowrap}
+.letter[open] summary::after{content:"收起 ↑"}
+.letter article{border-top:1px dashed #bf926e88;margin:0 clamp(18px,5vw,42px);padding:24px 0 32px;font:17px/2 "Songti SC","STSong",serif}
+.letter p{font:inherit;letter-spacing:.03em;margin:0 0 1em}
+.letter footer{text-align:right;color:#804831}
+.letter time{font:14px Georgia,serif;letter-spacing:2px}
+@media(max-width:420px){.letter summary{gap:8px}.letter summary svg{width:35px}.letter article{font-size:16px}}
 </style>
   <link rel="icon" href="img/star.svg">
   <link rel="stylesheet" href="theme.css">
@@ -44,6 +58,34 @@ output{font-size:16px;line-height:1.8;letter-spacing:1px;text-shadow:0 1px 5px #
 <button id="pick"><img src="img/star.svg" width="34" alt="">摘一颗星星</button>
 <output aria-live="polite">天上是满天星，眼前是曼天星。</output>
 <a id="gift" href="new-year.html" hidden></a>
+<details class="letter">
+  <summary>
+    <svg viewBox="0 0 52 40" aria-hidden="true" fill="#fff9eb" stroke="#ad7554" stroke-width="1.4">
+      <rect x="2" y="4" width="48" height="33" rx="3"/>
+      <path d="M3 36 26 17 49 36M3 6 26 24 49 6"/>
+      <path d="m26 14 2.6 5.5 6 .8-4.3 4.3 1 6-5.3-2.9-5.3 2.9 1-6-4.3-4.3 6-.8Z" fill="#ffcf72"/>
+    </svg>
+    <strong>写给小曼酱的一封信</strong>
+  </summary>
+  <article>
+    <p>亲爱的小曼酱：</p>
+    <p>昨晚聊完睡下之后，我又想了很久我们之间的事情。翻看你最后对我说的那句「其实说了这么多，我不想让你走」，我心里既心疼又有些自责。你说你害怕露怯，害怕被抛弃，害怕有一天新鲜感褪去之后，我们之间的差距会成为彼此的阻碍。明明喜欢一个人应该是一件很幸福的事，你却在这份喜欢里，独自承担了这么多的压力和忧虑。</p>
+    <p>我想起《小王子》里的一个故事。小王子曾经以为自己的玫瑰是整个宇宙中独一无二的，直到有一天，他在地球上遇见了一座开满五千朵玫瑰的花园，才发现原来世界上有那么多和他的玫瑰一样美丽的花。可后来他渐渐明白，那五千朵玫瑰依然无法取代属于他的那一朵——因为他曾为她浇水，为她遮风，听过她的抱怨，也陪伴过她的沉默。</p>
+    <p>我一直觉得，人与人之间的感情也是如此。如果一个人必须足够优秀才配被爱，那这个世界上永远都会有更优秀的人出现，我们又怎么可能去爱一个人一生呢？真正让两个人成为彼此生命中无可替代的存在的，从来不是学历或收入的匹配，而是在漫长的岁月里共同经历的那些平凡而琐碎的日常。</p>
+    <p>你总是担心自己不够优秀，担心将来无法给予我什么，甚至问我「凭什么坚定地选择你」。可你大概不知道，最初认识你的时候，一个让我心生欢喜的女孩子，竟然如此坦率、毫不掩饰地向我表达着喜欢——那份主动与真诚带给我的欢喜，恰恰是我努力读了这么多年的书、取得了这么多所谓的成绩，也未必能够换来的一样东西。这也是为什么昨晚我对你说，遇见你让我觉得很「梦幻」。</p>
+    <p>更何况，哪怕在你最不安、最想退缩的时候，你第一时间想的依然是怕拖住我、怕对我不公平；而往后的日子里，如果有一天我结束了一天繁重的工作回到家里，能听你兴致勃勃地讲起今天班上哪个小朋友又写了一篇有趣的作文，那对我来说就已经是很幸福、很治愈的一天了。</p>
+    <p>其实，我也想借这个机会，向你坦白一件我以前从来没有跟任何人提起过的事。关于我内心最柔软、也最笨拙的那一部分，你是第一个让我愿意把这些彻底摊开来讲的人。</p>
+    <p>你知道我有过两段感情经历，虽然我从来不是一个会轻易变心或放弃的人，但那两段感情持续得都不算长，最后都是对方提出了分开，而我几乎没有做过任何挽留。当时为什么没有挽留、背后的心结是什么，这件事我一直藏在心里，从未对别人说过——外人或许以为我是平静和洒脱，其实那里面除了对别人选择的尊重，更多的是我自己的胆怯和自尊。我也同样害怕被拒绝、害怕倾尽真心后依然被抛弃，所以以前一旦觉得对方不再选择我了，就会下意识地先缩回壳里保护自己，宁可独自难过也不肯低头去留。</p>
+    <p>这也是为什么，我特别想为昨晚的反应向你认真道个歉。平时聊天时，我有时太急着想鼓励你，或者不自觉聊起自己的学业规划，反而无意间给了你追赶的压力；而昨晚当你鼓起勇气诉说不安、说出「要不就算了吧」的时候，我又因为害怕失去你，本能地触发了那种笨拙的自我保护，说了一些让你更加不安的话，最后反倒让你不停地向我道歉。真的很对不起。</p>
+    <p>直到看见你说希望有一个人能坚定地选择你、怎么都推不开，又看见你说「不想让你走」，我才忽然产生了一种很深的共鸣：原来在看似不同的人生经历里，我们有着如此相似的渴望，只是你习惯用退缩来确认安全感，而我习惯用嘴硬来掩饰害怕。</p>
+    <p>但也是在昨晚，我无比清晰地意识到你在我心里有多特别——换作从前的我，听到「算了吧」大概早就退回自己的壳里沉默了；可面对你，我根本做不到假装洒脱。你是第一个让我想要打破自己一贯原则的人，我舍不得让你带着不安离开，更愿意为了你把藏了这么多年的保护壳卸下来，放下那点笨拙的自尊，主动向你多走近一步。所以往后的日子里，请你在我面前放心地表达真实的情绪，不必担心哪句话说得不好就会失去我的喜欢；只要我知道你的退缩是因为害怕而不是不爱了，你就推不开我。</p>
+    <p>我不想只用一句「我一定会坚持下去」来打消你的顾虑，因为我知道曾经也有人向你许下过承诺，任何人都可以在最心动的时候说出好听的话。我们认识的时间还不长，甚至还没有在线下见过面，还有太多值得慢慢了解的地方。我愿意把这份信任交给时间，用今后相处的每一个寻常日子去一点点证明。</p>
+    <p>眼下快期末考试了，接下来还要备考，我希望我的出现能让你更喜欢自己，而不是背上包袱。你完全可以按照自己的步调，去读喜欢的书，考心仪的学校，成为那个你一直想成为的自己。</p>
+    <p>我只是想让你知道，当你在害怕失去我的时候，其实在你看不到的地方，我也在为自己能够遇见你而感到庆幸，也同样有着一份小心翼翼、唯恐失去的心情。</p>
+    <p>至于我们，来日方长，不必急于在今天就为一生寻找答案。愿有一天，当你再想起我们之间的这份感情时，心中多的是欢喜与安宁，少的是患得患失。</p>
+    <footer>辉<br><time datetime="2027-01-02">2027.01.02</time></footer>
+  </article>
+</details>
 </main>
 
 <script src="fliptimer/fliptimer.js"></script>
@@ -73,7 +115,7 @@ const notes = [
  '小曼头的草帽借我躲一下，刚才偷看你被发现了。',
  '想问你在干嘛。其实是想说，我想你啦。',
  '有个成语叫心曼意足，意思是刚好收到你的消息。',
- '这颗星星可以换一杯奶茶，找金博核销。',
+ '这颗星星可以换一杯奶茶，找辉核销。',
  '如果你也没睡，咱俩就是今晚的值班星星。',
  '小曼酱，借我十分钟，陪你把今天讲完。',
  '我有点路痴，不过往你那边走准没错。',
